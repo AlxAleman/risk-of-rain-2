@@ -661,6 +661,7 @@ function App() {
   const [hoveredItem, setHoveredItem] = useState(null) // Item sobre el que se hace hover
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0, position: 'top' }) // Posición del tooltip
   const [tooltipVisible, setTooltipVisible] = useState(false) // Control de visibilidad para animación
+  const [filtersExpanded, setFiltersExpanded] = useState(false) // Estado para colapsar/expandir filtros en móvil
   const positionTimeoutRef = useRef(null) // Ref para el timeout de posición
 
   // Palabras clave disponibles para filtrar
@@ -771,8 +772,17 @@ function App() {
   return (
     <div className="app">
       <div className="header">
-        <h1 className="title">Item & Equipment</h1>
-        <div className="filters-container">
+        <div className="header-top">
+          <h1 className="title">Item & Equipment</h1>
+          <button 
+            className="filters-toggle"
+            onClick={() => setFiltersExpanded(!filtersExpanded)}
+            aria-label="Toggle filters"
+          >
+            {filtersExpanded ? '▲' : '▼'} Filters
+          </button>
+        </div>
+        <div className={`filters-container ${filtersExpanded ? 'expanded' : ''}`}>
           <div className="filter-section">
             <div className="filter-label">Rarity:</div>
             <div className="filter-buttons">
